@@ -20,6 +20,8 @@ The chat system prompt is composed from:
 
 The agent protocol prioritizes emergency response, then user autonomy and support. It is designed for supportive engagement, not retention lock-in or guilt-based follow-up.
 
+The chat API also includes a deterministic emergency phrase check that returns emergency guidance before calling the model.
+
 ## Local development
 
 ```bash
