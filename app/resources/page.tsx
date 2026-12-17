@@ -177,6 +177,18 @@ export default function Resources() {
             </div>
           ))}
         </div>
+        <div className="mt-3">
+          <Link
+            href="/resources/municipalities"
+            className="text-sm font-medium text-blue-600 hover:underline dark:text-blue-400"
+          >
+            Open the municipal resource pilot →
+          </Link>
+          <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+            Pilot directory of six official public health agency pages and
+            general contact lines. Not an exhaustive local list.
+          </p>
+        </div>
       </section>
 
       <section className="fade-up rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">

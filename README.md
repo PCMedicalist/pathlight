@@ -11,6 +11,7 @@ A private, local-first web app for coping strategies and de-escalation guidance.
 - Spanish safety-plan draft, clearly marked as pending clinical and lived-experience review.
 - Installable PWA basics with an offline fallback and cached static pages.
 - Local support resource page with national crisis lines, a state/territory agency lookup, a ZIP-based FindTreatment.gov lookup, and local municipal help guidance.
+- Municipal resource pilot with official public health agency pages and general contact lines for six selected U.S. cities.
 - Private browser-encrypted safety plan with warning signs, coping steps, contacts, reasons to keep going, and emergency steps.
 - No persistent storage of messages or personal information.
 - Optional Ollama model selection via `OLLAMA_MODEL`.
@@ -32,6 +33,8 @@ The chat API also includes a deterministic emergency phrase check that returns e
 `/resources` includes national contacts, a state and territory single-state-agency lookup, a ZIP-based FindTreatment.gov treatment lookup, and local municipal help guidance. The state lookup contains 59 entries: the 50 states, the District of Columbia, and eight U.S. territories. Source: SAMHSA's 2022 National Directory of Drug and Alcohol Abuse Treatment Facilities, section “2022 State Substance Abuse Agencies,” retrieved 2026-12-17.
 
 Local municipal and county contacts vary by jurisdiction. The page uses 211 and FindTreatment.gov ZIP search as the current local lookup paths instead of a static list of every city and town. Verify contact details before relying on them.
+
+`/resources/municipalities` is a pilot directory of six official public health agency pages and general department contact lines: Baltimore, Chicago, Houston, Los Angeles County, New York City, and Philadelphia. It is a start-point directory, not an exhaustive list of every city, county, or local provider. Each entry includes the agency page, a general line when available, and the date it was verified. Verify hours, eligibility, and current details before relying on them.
 
 ## Coping toolkit
 

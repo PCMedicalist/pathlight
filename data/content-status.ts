@@ -48,6 +48,12 @@ export const contentStatus: ContentStatus[] = [
     note: "State/territory data comes from a published directory. Municipal guidance is general. Contact details and links need periodic verification.",
   },
   {
+    path: "/resources/municipalities",
+    title: "Municipal resource pilot",
+    status: "Refresh and verify",
+    note: "Six official public health agency pages and general contact lines. The pilot is not exhaustive and needs periodic verification.",
+  },
+  {
     path: "/privacy",
     title: "Privacy",
     status: "Pending legal review",
