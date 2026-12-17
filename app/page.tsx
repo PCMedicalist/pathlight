@@ -234,6 +234,13 @@ export default function Home() {
       <footer className="text-center text-xs text-gray-500 dark:text-gray-400">
         If you or someone else is in immediate danger, call 911. For 24/7 crisis
         support, call or text 988 in the U.S.
+        <br />
+        <Link
+          href="/privacy"
+          className="underline"
+        >
+          Privacy
+        </Link>
       </footer>
     </main>
   );

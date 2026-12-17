@@ -105,6 +105,8 @@ The container listens on port 3000.
 | `OLLAMA_MODEL` | `qwen3.5:9b` | Ollama model used for chat. |
 | `PORT` | `3000` | Port for the Next.js server. |
 
+See [DEPLOYMENT.md](DEPLOYMENT.md) for Docker, direct production, Vercel limitations, health checks, and operations notes.
+
 ## Privacy and safety
 
 - Chat history is held in memory and lost when the server restarts.
@@ -112,3 +114,7 @@ The container listens on port 3000.
 - This tool is not a substitute for professional medical or emergency care.
 - If you or someone else is in immediate danger, call 911 or go to the nearest emergency room.
 - For 24/7 crisis support in the U.S., call or text 988.
+
+## Scope
+
+Pathlight is a supportive coping and navigation tool. It is not medical care, emergency services, a crisis center, or a substitute for professional advice. It does not diagnose, prescribe, or guarantee outcomes. The safety plan is a private planning aid, not an emergency service.

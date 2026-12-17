@@ -235,7 +235,7 @@ export default function Resources() {
 
       <p className="text-center text-xs text-gray-500 dark:text-gray-400">
         This page is for general information and is not a substitute for
-        professional advice.
+        professional advice. <Link href="/privacy" className="underline">Privacy</Link>
       </p>
     </main>
   );
