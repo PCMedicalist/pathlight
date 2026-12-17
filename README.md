@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Substance Abuse Support Chat
 
-## Getting Started
+A private, local-first web app for coping strategies and de-escalation guidance. It uses an Ollama model running on the same machine and keeps chat sessions in memory only.
 
-First, run the development server:
+## Features
+
+- Chat interface for coping strategies and de-escalation.
+- Quick actions for common needs.
+- Local support resource page with national crisis lines and how-to-find-help guidance.
+- No persistent storage of messages or personal information.
+- Optional Ollama model selection via `OLLAMA_MODEL`.
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Ensure Ollama is running and the model is available:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+ollama serve
+ollama pull qwen3.5:9b
+```
 
-## Learn More
+## Production build
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+npm run start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The app listens on port 3000 by default. Set `PORT` to change it.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Docker deployment
 
-## Deploy on Vercel
+The Docker setup builds a production image and runs the app. The container talks to Ollama on the host through `host.docker.internal`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+docker build -t substance-app .
+docker run -d --name substance-app -p 3000:3000 \
+  -e NODE_ENV=production \
+  -e OLLAMA_HOST=http://host.docker.internal:11434 \
+  -e OLLAMA_MODEL=qwen3.5:9b \
+  --add-host host.docker.internal:host-gateway \
+  substance-app
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Or use Docker Compose:
+
+```bash
+docker compose up --build
+```
+
+The container listens on port 3000.
+
+> Docker requires access to the Docker daemon. If your user is not in the `docker` group, run the Docker commands with `sudo` or ask an administrator.
+
+## Environment variables
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `OLLAMA_HOST` | `http://localhost:11434` | Ollama server URL. |
+| `OLLAMA_MODEL` | `qwen3.5:9b` | Ollama model used for chat. |
+| `PORT` | `3000` | Port for the Next.js server. |
+
+## Privacy and safety
+
+- Chat history is held in memory and lost when the server restarts.
+- The app does not ask for names, addresses, or other personal information.
+- This tool is not a substitute for professional medical or emergency care.
+- If you or someone else is in immediate danger, call 911 or go to the nearest emergency room.
+- For 24/7 crisis support in the U.S., call or text 988.
