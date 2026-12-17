@@ -10,6 +10,16 @@ A private, local-first web app for coping strategies and de-escalation guidance.
 - No persistent storage of messages or personal information.
 - Optional Ollama model selection via `OLLAMA_MODEL`.
 
+## Companion personality
+
+The chat system prompt is composed from:
+
+- `agent/IDENTITY.md`
+- `agent/SOUL.md`
+- `agent/AGENT.md`
+
+The agent protocol prioritizes emergency response, then user autonomy and support. It is designed for supportive engagement, not retention lock-in or guilt-based follow-up.
+
 ## Local development
 
 ```bash

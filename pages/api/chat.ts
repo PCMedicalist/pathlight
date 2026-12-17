@@ -1,19 +1,24 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { randomUUID } from "crypto";
+import fs from "fs";
+import path from "path";
 
 type ChatMessage = {
   role: "user" | "assistant";
   content: string;
 };
 
-const sessions = new Map<string, ChatMessage[]>();
+function readAgentFile(fileName: string) {
+  return fs.readFileSync(path.join(process.cwd(), "agent", fileName), "utf8");
+}
 
-const SYSTEM_PROMPT =
-  "You are a supportive, non-judgmental AI assistant for people struggling with substance use. " +
-  "Provide practical coping strategies, de-escalation guidance, and encourage professional help. " +
-  "Do not give medical advice. Encourage the user to contact emergency services or local resources when appropriate. " +
-  "Do not ask for or store personal information. " +
-  "Keep responses concise, warm, and grounded in harm reduction and safety.";
+const SYSTEM_PROMPT = [
+  readAgentFile("IDENTITY.md"),
+  readAgentFile("SOUL.md"),
+  readAgentFile("AGENT.md"),
+].join("\n\n");
+
+const sessions = new Map<string, ChatMessage[]>();
 
 const MAX_HISTORY = 20;
 
