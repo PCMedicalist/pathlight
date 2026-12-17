@@ -61,7 +61,7 @@ The production build includes a web app manifest and service worker. It caches k
 
 ## Security headers and operations
 
-The app sets `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, and `Permissions-Policy` headers. Run `npm run lint`, `npm test`, and `npm run build` before deploying. GitHub Actions runs the same checks on pushes and pull requests. `/api/chat` has an in-memory 30-requests/10-minutes-per-IP limit and a 10 KB request-size guard; use a shared rate-limit store if you run multiple instances.
+The app sets `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, and `Permissions-Policy` headers. Run `npm run lint`, `npm test`, and `npm run build` before deploying. GitHub Actions runs the same checks on pushes and pull requests. `/api/chat` has a 30-requests/10-minutes-per-IP limit and a 10 KB request-size guard. By default the limit is per-instance in memory. Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` to share it across instances; the app fails closed if the shared store is unavailable.
 
 Keep secrets in environment variables or a secret manager. Never commit `.env` files or provider keys. The app itself does not require API keys for local Ollama.
 

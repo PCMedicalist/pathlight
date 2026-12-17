@@ -47,9 +47,9 @@ export default async function handler(
     return res.status(413).json({ error: "Request is too large." });
   }
 
-  // In-memory limit is appropriate for a single self-hosted instance.
-  // Use a shared store (e.g. Redis) if you run multiple chat instances.
-  const limit = rateLimit(
+  // Uses Upstash Redis when UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN
+  // are set, otherwise falls back to a per-instance in-memory bucket.
+  const limit = await rateLimit(
     `chat:${getClientIp(req)}`,
     CHAT_RATE_LIMIT,
     CHAT_RATE_WINDOW_MS,
