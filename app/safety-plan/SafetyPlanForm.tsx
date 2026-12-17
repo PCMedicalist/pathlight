@@ -104,6 +104,9 @@ export default function SafetyPlanForm() {
 
   useEffect(() => {
     try {
+      // One-time client-side read of a browser-only key. This is intentionally
+      // synchronous inside the effect because there is no server equivalent.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setHasStoredPlan(Boolean(localStorage.getItem(STORAGE_KEY)));
       if (localStorage.getItem(STORAGE_KEY)) {
         setStatus(

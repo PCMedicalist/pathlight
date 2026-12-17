@@ -34,6 +34,12 @@ Local municipal and county contacts vary by jurisdiction. The page uses 211 and 
 
 `/coping` provides self-paced exercises for hard moments: 5-4-3-2-1 grounding, slow box breathing, urge surfing, reaching out, changing state, and a relapse-prevention check. It includes a print button and links to the safety plan and local resources. The page states that these are general coping skills, not a substitute for medical or mental health care.
 
+## Tests and CI
+
+Run `npm test` for emergency-detection and resource-dataset regression tests. Run `npm run lint` and `npm run build` before pushing. GitHub Actions runs lint, tests, and build on pushes and pull requests.
+
+The `/api/health` endpoint returns `{"status":"ok"}` for health checks. The app sets basic security headers on responses.
+
 ## Safety plan
 
 `/safety-plan` lets a user create a private plan with warning signs, coping steps, people/places to reach, reasons to keep going, and emergency steps. The plan is encrypted in the browser with Web Crypto (PBKDF2-SHA-256 + AES-GCM) and stored only in `localStorage` under a passphrase. It is not uploaded to the server. If the passphrase is lost, the saved plan cannot be recovered. The page also includes a delete action and print support.
