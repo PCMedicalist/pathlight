@@ -91,6 +91,7 @@ export default function CopingSpanishPage() {
   return (
     <main
       id="main-content"
+      lang="es"
       className="mx-auto w-full max-w-3xl space-y-6 p-4 sm:p-6"
     >
       <div className="notice-enter rounded-2xl border border-yellow-300 bg-yellow-50 p-4 text-sm text-yellow-950 dark:border-yellow-900 dark:bg-yellow-950/30 dark:text-yellow-100">

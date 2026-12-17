@@ -127,3 +127,27 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (prefers-reduced-data: reduce) {
+  .notice-enter,
+  .fade-up,
+  .message-enter {
+    animation: none;
+  }
+}
+
+@media print {
+  article,
+  section {
+    break-inside: avoid;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
