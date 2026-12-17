@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import StateFinder from "./StateFinder";
+import LocalHelpFinder from "./LocalHelpFinder";
 import { localHelp, nationalContacts, stateAgencies } from "@/data/resources";
 
 export const metadata: Metadata = {
@@ -154,6 +155,8 @@ export default function Resources() {
       </section>
 
       <StateFinder />
+
+      <LocalHelpFinder />
 
       <section className="fade-up rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
         <h2 className="font-medium text-gray-900 dark:text-gray-100">
