@@ -12,7 +12,7 @@ A private, local-first web app for coping strategies and de-escalation guidance.
 - Spanish privacy and offline pages, clearly marked as drafts pending legal and plain-language review.
 - Installable PWA basics with an offline fallback and cached static pages.
 - Local support resource page with national crisis lines, a state/territory agency lookup, a ZIP-based FindTreatment.gov lookup, and local municipal help guidance.
-- Municipal resource pilot with official public health agency pages and general contact lines for ten selected U.S. cities.
+- Municipal resource pilot with official public health agency pages and general contact lines for fourteen selected U.S. cities.
 - Private browser-encrypted safety plan with warning signs, coping steps, contacts, reasons to keep going, and emergency steps.
 - No persistent storage of messages or personal information.
 - Optional Ollama model selection via `OLLAMA_MODEL`.
@@ -35,7 +35,7 @@ The chat API also includes a deterministic emergency phrase check that returns e
 
 Local municipal and county contacts vary by jurisdiction. The page uses 211 and FindTreatment.gov ZIP search as the current local lookup paths instead of a static list of every city and town. Verify contact details before relying on them.
 
-`/resources/municipalities` is a pilot directory of ten official public health agency pages and general department contact lines: Baltimore, Chicago, Houston, Los Angeles County, New York City, Philadelphia, Seattle/King County, Bernalillo County, Denver, and San Francisco. It is a start-point directory, not an exhaustive list of every city, county, or local provider. Each entry includes the agency page, a general line when available, and the date it was verified. Verify hours, eligibility, and current details before relying on them.
+`/resources/municipalities` is a pilot directory of fourteen official public health agency pages and general department contact lines: Baltimore, Chicago, Houston, Los Angeles County, New York City, Philadelphia, Seattle/King County, Bernalillo County, Denver, San Francisco, Austin, Phoenix, Minneapolis, and Atlanta. It is a start-point directory, not an exhaustive list of every city, county, or local provider. Each entry includes the agency page, a general line when available, and the date it was verified. Verify hours, eligibility, and current details before relying on them.
 
 ## Coping toolkit
 
