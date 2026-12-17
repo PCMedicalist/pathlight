@@ -1,100 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-type SafetyPlan = {
-  warningSigns: string;
-  coping: string;
-  people: string;
-  reasons: string;
-  emergencySteps: string;
-};
-
-type EncryptedPlan = {
-  v: number;
-  salt: string;
-  iv: string;
-  ciphertext: string;
-};
-
-const STORAGE_KEY = "pathlight-safety-plan-v1";
-const EMPTY_PLAN: SafetyPlan = {
-  warningSigns: "",
-  coping: "",
-  people: "",
-  reasons: "",
-  emergencySteps: "",
-};
-
-function bytesToBase64(bytes: Uint8Array) {
-  let binary = "";
-  for (const byte of bytes) {
-    binary += String.fromCharCode(byte);
-  }
-  return btoa(binary);
-}
-
-function base64ToBytes(value: string) {
-  const binary = atob(value);
-  const bytes = new Uint8Array(binary.length);
-  for (let index = 0; index < binary.length; index += 1) {
-    bytes[index] = binary.charCodeAt(index);
-  }
-  return bytes;
-}
-
-async function deriveKey(passphrase: string, salt: Uint8Array<ArrayBuffer>) {
-  const encoder = new TextEncoder();
-  const keyMaterial = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(passphrase),
-    "PBKDF2",
-    false,
-    ["deriveKey"],
-  );
-  return crypto.subtle.deriveKey(
-    {
-      name: "PBKDF2",
-      salt,
-      iterations: 250000,
-      hash: "SHA-256",
-    },
-    keyMaterial,
-    { name: "AES-GCM", length: 256 },
-    false,
-    ["encrypt", "decrypt"],
-  );
-}
-
-async function encryptPlan(plan: SafetyPlan, passphrase: string) {
-  const salt = crypto.getRandomValues(new Uint8Array(16)) as Uint8Array<ArrayBuffer>;
-  const iv = crypto.getRandomValues(new Uint8Array(12)) as Uint8Array<ArrayBuffer>;
-  const key = await deriveKey(passphrase, salt);
-  const ciphertext = await crypto.subtle.encrypt(
-    { name: "AES-GCM", iv },
-    key,
-    new TextEncoder().encode(JSON.stringify(plan)),
-  );
-  return {
-    v: 1,
-    salt: bytesToBase64(salt),
-    iv: bytesToBase64(iv),
-    ciphertext: bytesToBase64(new Uint8Array(ciphertext)),
-  } satisfies EncryptedPlan;
-}
-
-async function decryptPlan(payload: EncryptedPlan, passphrase: string) {
-  const key = await deriveKey(passphrase, base64ToBytes(payload.salt));
-  const plaintext = await crypto.subtle.decrypt(
-    { name: "AES-GCM", iv: base64ToBytes(payload.iv) },
-    key,
-    base64ToBytes(payload.ciphertext),
-  );
-  return JSON.parse(new TextDecoder().decode(plaintext)) as SafetyPlan;
-}
+import {
+  EMPTY_SAFETY_PLAN,
+  SAFETY_PLAN_STORAGE_KEY,
+  decryptSafetyPlan,
+  encryptSafetyPlan,
+  type EncryptedPlan,
+  type SafetyPlan,
+} from "../../lib/safety-plan-crypto";
 
 export default function SafetyPlanForm() {
-  const [plan, setPlan] = useState<SafetyPlan>(EMPTY_PLAN);
+  const [plan, setPlan] = useState<SafetyPlan>(EMPTY_SAFETY_PLAN);
   const [passphrase, setPassphrase] = useState("");
   const [hasStoredPlan, setHasStoredPlan] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
@@ -107,8 +24,8 @@ export default function SafetyPlanForm() {
       // One-time client-side read of a browser-only key. This is intentionally
       // synchronous inside the effect because there is no server equivalent.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setHasStoredPlan(Boolean(localStorage.getItem(STORAGE_KEY)));
-      if (localStorage.getItem(STORAGE_KEY)) {
+      setHasStoredPlan(Boolean(localStorage.getItem(SAFETY_PLAN_STORAGE_KEY)));
+      if (localStorage.getItem(SAFETY_PLAN_STORAGE_KEY)) {
         setStatus(
           "This browser has a saved plan. Enter your passphrase to unlock it.",
         );
@@ -134,8 +51,8 @@ export default function SafetyPlanForm() {
     }
     setSaving(true);
     try {
-      const payload = await encryptPlan(plan, passphrase);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      const payload = await encryptSafetyPlan(plan, passphrase);
+      localStorage.setItem(SAFETY_PLAN_STORAGE_KEY, JSON.stringify(payload));
       setHasStoredPlan(true);
       setUnlocked(true);
       setStatus("Saved in this browser. It is encrypted with your passphrase.");
@@ -147,7 +64,7 @@ export default function SafetyPlanForm() {
   }
 
   async function unlockPlan() {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = localStorage.getItem(SAFETY_PLAN_STORAGE_KEY);
     if (!stored) {
       setStatus("No saved plan was found in this browser.");
       return;
@@ -155,7 +72,7 @@ export default function SafetyPlanForm() {
     setUnlocking(true);
     try {
       const payload = JSON.parse(stored) as EncryptedPlan;
-      const decrypted = await decryptPlan(payload, passphrase);
+      const decrypted = await decryptSafetyPlan(payload, passphrase);
       setPlan(decrypted);
       setUnlocked(true);
       setStatus("Unlocked. This plan is stored only in this browser.");
@@ -168,11 +85,11 @@ export default function SafetyPlanForm() {
 
   function handleClear() {
     try {
-      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(SAFETY_PLAN_STORAGE_KEY);
     } catch {
       // Ignore storage removal failures; the in-memory reset still applies.
     }
-    setPlan(EMPTY_PLAN);
+    setPlan(EMPTY_SAFETY_PLAN);
     setPassphrase("");
     setUnlocked(false);
     setHasStoredPlan(false);
