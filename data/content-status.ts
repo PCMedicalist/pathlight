@@ -51,7 +51,7 @@ export const contentStatus: ContentStatus[] = [
     path: "/resources/municipalities",
     title: "Municipal resource pilot",
     status: "Refresh and verify",
-    note: "Six official public health agency pages and general contact lines. The pilot is not exhaustive and needs periodic verification.",
+    note: "Ten official public health agency pages and general contact lines. The pilot is not exhaustive and needs periodic verification.",
   },
   {
     path: "/privacy",

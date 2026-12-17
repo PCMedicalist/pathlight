@@ -39,9 +39,9 @@ export default function MunicipalPilotPage() {
           Municipal resource pilot
         </h1>
         <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-          Official public health agency pages and general contact lines for six
-          selected U.S. cities. These entries are start points, not complete
-          referrals.
+          Official public health agency pages and general contact lines for{" "}
+          {municipalDirectory.length} selected U.S. cities. These entries are
+          start points, not complete referrals.
         </p>
         <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
           Last verified: 2026-12-17.
@@ -106,7 +106,7 @@ export default function MunicipalPilotPage() {
           Coverage and limits
         </h2>
         <p className="mt-2 text-sm text-gray-700 dark:text-gray-300">
-          This pilot covers six cities and uses official public health agency
+          This pilot covers {municipalDirectory.length} cities and uses official public health agency
           pages. It does not include every county, neighborhood, or local
           provider, and it is not a substitute for a current local referral.
           The directory will be expanded and verified over time.

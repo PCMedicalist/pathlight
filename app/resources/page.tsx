@@ -3,6 +3,7 @@ import Link from "next/link";
 import StateFinder from "./StateFinder";
 import LocalHelpFinder from "./LocalHelpFinder";
 import { localHelp, nationalContacts, stateAgencies } from "@/data/resources";
+import { municipalDirectory } from "@/data/municipal-directory";
 
 export const metadata: Metadata = {
   title: "Local Support Resources",
@@ -185,7 +186,7 @@ export default function Resources() {
             Open the municipal resource pilot →
           </Link>
           <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-            Pilot directory of six official public health agency pages and
+            Pilot directory of {municipalDirectory.length} official public health agency pages and
             general contact lines. Not an exhaustive local list.
           </p>
         </div>
