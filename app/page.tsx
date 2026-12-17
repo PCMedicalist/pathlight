@@ -150,6 +150,12 @@ export default function Home() {
           >
             Create a safety plan →
           </Link>
+          <Link
+            href="/coping"
+            className="text-sm font-medium text-blue-600 hover:underline dark:text-blue-400"
+          >
+            Coping toolkit →
+          </Link>
         </div>
       </header>
 
