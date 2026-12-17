@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Local Support Resources",
+  title: "Pathlight | Local Support Resources",
   description:
     "National crisis lines and guidance for finding local shelters, detox, and treatment services.",
 };
@@ -45,8 +45,8 @@ export default function Resources() {
           Local Support Resources
         </h1>
         <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-          We do not store your location or personal information. Use these
-          national lines and search tools to find services near you.
+          Pathlight does not store your location or personal information. Use
+          these national lines and search tools to find services near you.
         </p>
       </header>
 

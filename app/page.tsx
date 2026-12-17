@@ -76,11 +76,11 @@ export default function Home() {
     <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-4 p-4 sm:p-6">
       <header className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
         <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-          Support Chat
+          Pathlight
         </h1>
         <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-          A private space for coping strategies and de-escalation guidance. We
-          do not store your messages or personal information.
+          Substance use support for coping strategies and de-escalation. We do
+          not store your messages or personal information.
         </p>
         <div className="mt-3">
           <Link

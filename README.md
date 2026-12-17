@@ -1,4 +1,4 @@
-# Substance Abuse Support Chat
+# Pathlight
 
 A private, local-first web app for coping strategies and de-escalation guidance. It uses an Ollama model running on the same machine and keeps chat sessions in memory only.
 
@@ -40,13 +40,13 @@ The app listens on port 3000 by default. Set `PORT` to change it.
 The Docker setup builds a production image and runs the app. The container talks to Ollama on the host through `host.docker.internal`.
 
 ```bash
-docker build -t substance-app .
-docker run -d --name substance-app -p 3000:3000 \
+docker build -t pathlight .
+docker run -d --name pathlight -p 3000:3000 \
   -e NODE_ENV=production \
   -e OLLAMA_HOST=http://host.docker.internal:11434 \
   -e OLLAMA_MODEL=qwen3.5:9b \
   --add-host host.docker.internal:host-gateway \
-  substance-app
+  pathlight
 ```
 
 Or use Docker Compose:

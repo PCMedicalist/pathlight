@@ -2,8 +2,8 @@
 set -euo pipefail
 
 PORT="${PORT:-3000}"
-IMAGE="${IMAGE:-substance-app:latest}"
-CONTAINER="${CONTAINER:-substance-app}"
+IMAGE="${IMAGE:-pathlight:latest}"
+CONTAINER="${CONTAINER:-pathlight}"
 
 if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
   docker build -t "$IMAGE" .
