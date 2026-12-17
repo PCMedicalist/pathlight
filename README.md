@@ -45,6 +45,10 @@ Local municipal and county contacts vary by jurisdiction. The page uses 211 and 
 
 `/safety-plan/es` is a Spanish draft of the private safety-plan form. It uses the same local-only encrypted storage key as the English form, so an English plan can be unlocked on the Spanish page with the same passphrase. The form is labeled as pending clinical and lived-experience review. The encryption logic is shared in `lib/safety-plan-crypto.ts`.
 
+## Content review status
+
+`/content` is a public status view for what has been reviewed and what remains pending. It lists the app's main pages, their status, review notes, a review checklist, and placeholder sign-off fields. It is not a formal clinical or legal review record. Treat the Spanish drafts and the resource-data refresh as open work until a named reviewer records approval.
+
 ## Offline/PWA basics
 
 Pathlight includes a web app manifest and a service worker. In production, the service worker caches the app shell and key pages (`/`, `/coping`, `/privacy`, `/resources`, `/safety-plan`, `/offline`) so they can open from cache when the network is unavailable. Chat is not cached: `/api/chat` is a POST and requires connectivity. The `/offline` page explains what may still work and directs users to emergency services when needed.

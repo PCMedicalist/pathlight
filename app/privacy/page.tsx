@@ -127,7 +127,15 @@ export default function PrivacyPage() {
       </section>
 
       <p className="text-center text-xs text-gray-500 dark:text-gray-400">
-        This page is general information, not legal advice.
+        This page is general information, not legal advice. For content review
+        status, see{" "}
+        <Link
+          href="/content"
+          className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+        >
+          Content review status
+        </Link>
+        .
       </p>
     </main>
   );
