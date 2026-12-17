@@ -65,6 +65,15 @@ export default function OfflinePage() {
         </Link>
       </div>
 
+      <p className="text-sm text-gray-600 dark:text-gray-400">
+        <Link
+          href="/offline/es"
+          className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+        >
+          Página de sin conexión en español (borrador)
+        </Link>
+      </p>
+
       <p className="text-center text-xs text-gray-500 dark:text-gray-400">
         If you need immediate help, do not wait for this page to load.
       </p>

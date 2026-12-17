@@ -54,6 +54,18 @@ export const contentStatus: ContentStatus[] = [
     note: "Ten official public health agency pages and general contact lines. The pilot is not exhaustive and needs periodic verification.",
   },
   {
+    path: "/privacy/es",
+    title: "Privacy (Spanish)",
+    status: "Pending legal review",
+    note: "Working Spanish translation of the privacy page. Pending legal and plain-language review.",
+  },
+  {
+    path: "/offline/es",
+    title: "Offline (Spanish)",
+    status: "Draft translation",
+    note: "Working Spanish translation of the offline page. Pending plain-language and accessibility review.",
+  },
+  {
     path: "/privacy",
     title: "Privacy",
     status: "Pending legal review",

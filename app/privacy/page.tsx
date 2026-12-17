@@ -137,6 +137,14 @@ export default function PrivacyPage() {
         </Link>
         .
       </p>
+      <p className="text-center text-sm text-gray-600 dark:text-gray-400">
+        <Link
+          href="/privacy/es"
+          className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+        >
+          Página de privacidad en español (borrador)
+        </Link>
+      </p>
     </main>
   );
 }

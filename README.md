@@ -9,6 +9,7 @@ A private, local-first web app for coping strategies and de-escalation guidance.
 - Coping toolkit with grounding, breathing, urge surfing, reaching out, state change, and relapse-prevention exercises.
 - Spanish coping content, clearly marked as a draft pending clinical and lived-experience review.
 - Spanish safety-plan draft, clearly marked as pending clinical and lived-experience review.
+- Spanish privacy and offline pages, clearly marked as drafts pending legal and plain-language review.
 - Installable PWA basics with an offline fallback and cached static pages.
 - Local support resource page with national crisis lines, a state/territory agency lookup, a ZIP-based FindTreatment.gov lookup, and local municipal help guidance.
 - Municipal resource pilot with official public health agency pages and general contact lines for ten selected U.S. cities.
@@ -47,6 +48,14 @@ Local municipal and county contacts vary by jurisdiction. The page uses 211 and 
 ## Spanish safety plan
 
 `/safety-plan/es` is a Spanish draft of the private safety-plan form. It uses the same local-only encrypted storage key as the English form, so an English plan can be unlocked on the Spanish page with the same passphrase. The form is labeled as pending clinical and lived-experience review. The encryption logic is shared in `lib/safety-plan-crypto.ts`.
+
+## Spanish privacy and offline
+
+`/privacy/es` is a Spanish draft of the privacy page. It includes the same no-accounts, chat-memory, browser-local safety-plan, no-location/no-tracking, server-log, and deletion guidance, with a pending legal/plain-language review note.
+
+`/offline/es` is a Spanish draft of the offline page. It explains that chat needs connectivity while cached pages and a browser-saved safety plan may still be available, and keeps the 911/988 emergency guidance.
+
+Both pages are linked from the English `/privacy` and `/offline` pages and are included in `/content`.
 
 ## Content review status
 
