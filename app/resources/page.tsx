@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import StateFinder from "./StateFinder";
+import { localHelp, nationalContacts, stateAgencies } from "@/data/resources";
 
 export const metadata: Metadata = {
   title: "Local Support Resources",
   description:
-    "National crisis lines and guidance for finding local shelters, detox, and treatment services.",
+    "National crisis lines, state and territory agency contacts, and guidance for finding local shelters, detox, and treatment services.",
 };
 
 const resources = [
@@ -88,6 +90,36 @@ export default function Resources() {
         </p>
       </header>
 
+      <section className="fade-up rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <h2 className="font-medium text-gray-900 dark:text-gray-100">
+          National contacts
+        </h2>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          {nationalContacts.map((item) => (
+            <div
+              key={item.name}
+              className="rounded-xl border border-gray-200 p-3 dark:border-gray-800"
+            >
+              <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                {item.name}
+              </p>
+              <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                {item.detail}
+              </p>
+              <a
+                href={item.href}
+                {...(item.href.startsWith("http")
+                  ? { target: "_blank", rel: "noreferrer" }
+                  : {})}
+                className="mt-2 inline-block text-sm font-medium text-blue-700 hover:underline dark:text-blue-300"
+              >
+                Open
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className="grid gap-4 sm:grid-cols-2">
         {resources.map((group, index) => (
           <div
@@ -107,6 +139,29 @@ export default function Resources() {
         ))}
       </section>
 
+      <StateFinder />
+
+      <section className="fade-up rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <h2 className="font-medium text-gray-900 dark:text-gray-100">
+          Local and municipal help
+        </h2>
+        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          {localHelp.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-xl border border-gray-200 p-3 dark:border-gray-800"
+            >
+              <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                {item.title}
+              </p>
+              <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                {item.body}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className="fade-up rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
         <h2 className="font-medium text-gray-900 dark:text-gray-100">
           How to find local help
@@ -117,6 +172,33 @@ export default function Resources() {
           <li>Contact your local health department, community action agency, or a trusted clinic for current options.</li>
           <li>If you need immediate help, call 911 or go to the nearest emergency room.</li>
         </ol>
+      </section>
+
+      <section className="fade-up rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <h2 className="font-medium text-gray-900 dark:text-gray-100">
+          Data coverage and verification
+        </h2>
+        <p className="mt-2 text-sm text-gray-700 dark:text-gray-300">
+          The state and territory lookup contains {stateAgencies.length}{" "}
+          entries: the 50 states, the District of Columbia, and eight U.S.
+          territories. Local municipal and county contacts vary by jurisdiction,
+          so this page uses 211 and FindTreatment.gov ZIP search as the current
+          local lookup paths rather than a static list of every city and town.
+        </p>
+        <p className="mt-2 text-sm text-gray-700 dark:text-gray-300">
+          Source:{" "}
+          <a
+            href="https://www.samhsa.gov/data/sites/default/files/reports/rpt35993/SA%20facilites/SU%20Directory/National_Directory_SA_facilities_final_04272022.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-blue-700 underline dark:text-blue-300"
+          >
+            SAMHSA 2022 National Directory
+          </a>
+          , section “2022 State Substance Abuse Agencies,” retrieved
+          2026-12-17. Verify phone numbers, hours, and eligibility before you
+          rely on them.
+        </p>
       </section>
 
       <div className="flex flex-wrap gap-2">

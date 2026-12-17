@@ -6,7 +6,7 @@ A private, local-first web app for coping strategies and de-escalation guidance.
 
 - Chat interface for coping strategies and de-escalation.
 - Quick actions for common needs.
-- Local support resource page with national crisis lines and how-to-find-help guidance.
+- Local support resource page with national crisis lines, a state/territory agency lookup, and local municipal help guidance.
 - No persistent storage of messages or personal information.
 - Optional Ollama model selection via `OLLAMA_MODEL`.
 
@@ -21,6 +21,12 @@ The chat system prompt is composed from:
 The agent protocol prioritizes emergency response, then user autonomy and support. It is designed for supportive engagement, not retention lock-in or guilt-based follow-up.
 
 The chat API also includes a deterministic emergency phrase check that returns emergency guidance before calling the model.
+
+## Resource data coverage
+
+`/resources` includes national contacts, a state and territory single-state-agency lookup, and local municipal help guidance. The state lookup contains 59 entries: the 50 states, the District of Columbia, and eight U.S. territories. Source: SAMHSA's 2022 National Directory of Drug and Alcohol Abuse Treatment Facilities, section “2022 State Substance Abuse Agencies,” retrieved 2026-12-17.
+
+Local municipal and county contacts vary by jurisdiction. The page uses 211 and FindTreatment.gov ZIP search as the current local lookup paths instead of a static list of every city and town. Verify contact details before relying on them.
 
 ## Local development
 
