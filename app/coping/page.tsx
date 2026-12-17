@@ -117,7 +117,15 @@ export default function CopingPage() {
               is to buy time and make the next choice a little safer.
             </p>
           </div>
+          <div className="flex flex-wrap gap-2">
+          <Link
+            href="/coping/es"
+            className="rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+          >
+            Español (borrador)
+          </Link>
           <PrintButton />
+        </div>
         </div>
       </header>
 

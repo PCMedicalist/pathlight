@@ -7,6 +7,7 @@ A private, local-first web app for coping strategies and de-escalation guidance.
 - Chat interface for coping strategies and de-escalation.
 - Quick actions for common needs.
 - Coping toolkit with grounding, breathing, urge surfing, reaching out, state change, and relapse-prevention exercises.
+- Spanish coping content, clearly marked as a draft pending clinical and lived-experience review.
 - Installable PWA basics with an offline fallback and cached static pages.
 - Local support resource page with national crisis lines, a state/territory agency lookup, a ZIP-based FindTreatment.gov lookup, and local municipal help guidance.
 - Private browser-encrypted safety plan with warning signs, coping steps, contacts, reasons to keep going, and emergency steps.
@@ -34,6 +35,10 @@ Local municipal and county contacts vary by jurisdiction. The page uses 211 and 
 ## Coping toolkit
 
 `/coping` provides self-paced exercises for hard moments: 5-4-3-2-1 grounding, slow box breathing, urge surfing, reaching out, changing state, and a relapse-prevention check. It includes a print button and links to the safety plan and local resources. The page states that these are general coping skills, not a substitute for medical or mental health care.
+
+## Spanish content
+
+`/coping/es` is a Spanish draft of the coping toolkit. It includes the same exercise set, emergency guidance, and links to the safety plan and local resources. It is explicitly labeled as pending clinical and lived-experience review. Treat it as a working translation, not a clinically reviewed clinical protocol.
 
 ## Offline/PWA basics
 
