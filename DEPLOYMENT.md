@@ -55,6 +55,10 @@ Vercel and similar serverless platforms can host the Next.js UI and API routes, 
 
 `GET /api/health` returns `{"status":"ok"}`. Use it for container or load-balancer health checks.
 
+## Offline/PWA
+
+The production build includes a web app manifest and service worker. It caches key pages for offline browsing but does not cache `/api/chat`, because chat requires connectivity and is a POST request. Register the service worker only in production; the current setup does that. If you use a CDN or reverse proxy, make sure `/sw.js`, `/manifest.webmanifest`, and the cached routes are served with appropriate headers and that the service worker scope is `/`.
+
 ## Security headers and operations
 
 The app sets `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, and `Permissions-Policy` headers. Run `npm run lint`, `npm test`, and `npm run build` before deploying. GitHub Actions runs the same checks on pushes and pull requests.

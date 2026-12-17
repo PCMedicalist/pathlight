@@ -7,7 +7,8 @@ A private, local-first web app for coping strategies and de-escalation guidance.
 - Chat interface for coping strategies and de-escalation.
 - Quick actions for common needs.
 - Coping toolkit with grounding, breathing, urge surfing, reaching out, state change, and relapse-prevention exercises.
-- Local support resource page with national crisis lines, a state/territory agency lookup, and local municipal help guidance.
+- Installable PWA basics with an offline fallback and cached static pages.
+- Local support resource page with national crisis lines, a state/territory agency lookup, a ZIP-based FindTreatment.gov lookup, and local municipal help guidance.
 - Private browser-encrypted safety plan with warning signs, coping steps, contacts, reasons to keep going, and emergency steps.
 - No persistent storage of messages or personal information.
 - Optional Ollama model selection via `OLLAMA_MODEL`.
@@ -33,6 +34,12 @@ Local municipal and county contacts vary by jurisdiction. The page uses 211 and 
 ## Coping toolkit
 
 `/coping` provides self-paced exercises for hard moments: 5-4-3-2-1 grounding, slow box breathing, urge surfing, reaching out, changing state, and a relapse-prevention check. It includes a print button and links to the safety plan and local resources. The page states that these are general coping skills, not a substitute for medical or mental health care.
+
+## Offline/PWA basics
+
+Pathlight includes a web app manifest and a service worker. In production, the service worker caches the app shell and key pages (`/`, `/coping`, `/privacy`, `/resources`, `/safety-plan`, `/offline`) so they can open from cache when the network is unavailable. Chat is not cached: `/api/chat` is a POST and requires connectivity. The `/offline` page explains what may still work and directs users to emergency services when needed.
+
+The service worker is registered only in production builds. It is additive: if registration or caching fails, the app still works online.
 
 ## Tests and CI
 
