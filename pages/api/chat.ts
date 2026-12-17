@@ -3,6 +3,7 @@ import { randomUUID } from "crypto";
 import fs from "fs";
 import path from "path";
 import { EMERGENCY_REPLY, isEmergency } from "../../lib/emergency";
+import { rateLimit } from "../../lib/rate-limit";
 
 type ChatMessage = {
   role: "user" | "assistant";
@@ -22,6 +23,15 @@ const SYSTEM_PROMPT = [
 const sessions = new Map<string, ChatMessage[]>();
 
 const MAX_HISTORY = 20;
+const CHAT_RATE_LIMIT = 30;
+const CHAT_RATE_WINDOW_MS = 10 * 60 * 1000;
+const MAX_REQUEST_BYTES = 10_000;
+
+function getClientIp(req: NextApiRequest) {
+  const forwarded = req.headers["x-forwarded-for"];
+  const forwardedIp = Array.isArray(forwarded) ? forwarded[0] : forwarded;
+  return forwardedIp?.split(",")[0]?.trim() || req.socket.remoteAddress || "unknown";
+}
 
 export default async function handler(
   req: NextApiRequest,
@@ -30,6 +40,26 @@ export default async function handler(
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  const contentLength = Number(req.headers["content-length"] ?? 0);
+  if (Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BYTES) {
+    return res.status(413).json({ error: "Request is too large." });
+  }
+
+  // In-memory limit is appropriate for a single self-hosted instance.
+  // Use a shared store (e.g. Redis) if you run multiple chat instances.
+  const limit = rateLimit(
+    `chat:${getClientIp(req)}`,
+    CHAT_RATE_LIMIT,
+    CHAT_RATE_WINDOW_MS,
+  );
+  if (!limit.allowed) {
+    res.setHeader(
+      "Retry-After",
+      String(Math.max(1, Math.ceil((limit.resetAt - Date.now()) / 1000))),
+    );
+    return res.status(429).json({ error: "Too many requests. Try again later." });
   }
 
   const { message, sessionId } = (req.body ?? {}) as {

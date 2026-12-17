@@ -45,7 +45,7 @@ The service worker is registered only in production builds. It is additive: if r
 
 Run `npm test` for emergency-detection and resource-dataset regression tests. Run `npm run lint` and `npm run build` before pushing. GitHub Actions runs lint, tests, and build on pushes and pull requests.
 
-The `/api/health` endpoint returns `{"status":"ok"}` for health checks. The app sets basic security headers on responses.
+The `/api/health` endpoint returns `{"status":"ok"}` for health checks. The app sets basic security headers on responses. `/api/chat` is limited to 30 requests per 10 minutes per IP and rejects requests over 10 KB; the in-memory limiter assumes a single self-hosted instance.
 
 ## Safety plan
 
