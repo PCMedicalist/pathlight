@@ -25,6 +25,7 @@ export default function Home() {
   const [input, setInput] = useState("");
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [noticeOpen, setNoticeOpen] = useState(true);
   const endRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -74,15 +75,66 @@ export default function Home() {
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-4 p-4 sm:p-6">
-      <header className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-        <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
+      {noticeOpen && (
+        <div className="notice-enter rounded-2xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-100">
+          <div className="flex items-start gap-3">
+            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-200">
+              <svg
+                className="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v5" />
+                <path d="M12 8h.01" />
+              </svg>
+            </span>
+            <div className="flex-1">
+              <p className="font-semibold">Support is available now.</p>
+              <p className="mt-1">
+                If you or someone else is in immediate danger, call 911 or go
+                to the nearest emergency room. For 24/7 crisis support in the
+                U.S., call or text{" "}
+                <span className="font-semibold">988</span>. Pathlight does not
+                store your messages or personal information.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setNoticeOpen(false)}
+              aria-label="Dismiss notice"
+              className="rounded-lg p-1.5 text-blue-700 hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-blue-200 dark:hover:bg-blue-900/60"
+            >
+              <svg
+                className="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      )}
+
+      <header className="fade-up rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+          Substance use support
+        </p>
+        <h1 className="mt-1 text-2xl font-semibold text-gray-900 dark:text-gray-100">
           Pathlight
         </h1>
-        <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-          Substance use support for coping strategies and de-escalation. We do
+        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+          Coping strategies and de-escalation guidance in a private space. We do
           not store your messages or personal information.
         </p>
-        <div className="mt-3">
+        <div className="mt-4">
           <Link
             href="/resources"
             className="text-sm font-medium text-blue-600 hover:underline dark:text-blue-400"
@@ -94,24 +146,33 @@ export default function Home() {
 
       <section
         aria-label="Chat messages"
-        className="flex-1 overflow-y-auto rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900"
+        className="flex-1 overflow-y-auto rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900"
       >
         <div className="flex flex-col gap-3">
           {messages.map((message, index) => (
             <div
               key={`${message.role}-${index}`}
-              className={
+              className={`message-enter ${
                 message.role === "user"
                   ? "ml-auto max-w-[85%] rounded-xl rounded-br-none bg-blue-600 px-4 py-3 text-sm text-white"
                   : "mr-auto max-w-[85%] rounded-xl rounded-bl-none bg-gray-100 px-4 py-3 text-sm text-gray-800 dark:bg-gray-800 dark:text-gray-100"
-              }
+              }`}
             >
               {message.content}
             </div>
           ))}
           {loading && (
-            <div className="mr-auto max-w-[85%] rounded-xl rounded-bl-none bg-gray-100 px-4 py-3 text-sm text-gray-500 dark:bg-gray-800 dark:text-gray-400">
-              Thinking…
+            <div
+              role="status"
+              aria-live="polite"
+              className="mr-auto flex max-w-[85%] items-center gap-1.5 rounded-xl rounded-bl-none bg-gray-100 px-4 py-3 text-sm text-gray-500 dark:bg-gray-800 dark:text-gray-400"
+            >
+              <span>Thinking</span>
+              <span className="dots" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
             </div>
           )}
           <div ref={endRef} />
@@ -125,7 +186,7 @@ export default function Home() {
             type="button"
             onClick={() => void sendMessage(action)}
             disabled={loading}
-            className="rounded-full border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 disabled:opacity-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+            className="rounded-full border border-gray-300 px-3 py-1.5 text-sm text-gray-700 transition hover:-translate-y-px hover:bg-gray-50 disabled:opacity-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
           >
             {action}
           </button>
@@ -149,7 +210,7 @@ export default function Home() {
         <button
           type="submit"
           disabled={loading || !input.trim()}
-          className="rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+          className="rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-blue-700 active:scale-[0.99] disabled:opacity-50"
         >
           Send
         </button>
