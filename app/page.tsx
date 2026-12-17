@@ -137,12 +137,18 @@ export default function Home() {
           Coping strategies and de-escalation guidance in a private space. We do
           not store your messages or personal information.
         </p>
-        <div className="mt-4">
+        <div className="mt-4 flex flex-wrap gap-4">
           <Link
             href="/resources"
             className="text-sm font-medium text-blue-600 hover:underline dark:text-blue-400"
           >
             Find local support resources →
+          </Link>
+          <Link
+            href="/safety-plan"
+            className="text-sm font-medium text-blue-600 hover:underline dark:text-blue-400"
+          >
+            Create a safety plan →
           </Link>
         </div>
       </header>

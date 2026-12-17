@@ -88,6 +88,14 @@ export default function Resources() {
           Pathlight does not store your location or personal information. Use
           these national lines and search tools to find services near you.
         </p>
+        <div className="mt-3">
+          <Link
+            href="/safety-plan"
+            className="text-sm font-medium text-blue-600 hover:underline dark:text-blue-400"
+          >
+            Create a private safety plan →
+          </Link>
+        </div>
       </header>
 
       <section className="fade-up rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">

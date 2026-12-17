@@ -7,6 +7,7 @@ A private, local-first web app for coping strategies and de-escalation guidance.
 - Chat interface for coping strategies and de-escalation.
 - Quick actions for common needs.
 - Local support resource page with national crisis lines, a state/territory agency lookup, and local municipal help guidance.
+- Private browser-encrypted safety plan with warning signs, coping steps, contacts, reasons to keep going, and emergency steps.
 - No persistent storage of messages or personal information.
 - Optional Ollama model selection via `OLLAMA_MODEL`.
 
@@ -27,6 +28,14 @@ The chat API also includes a deterministic emergency phrase check that returns e
 `/resources` includes national contacts, a state and territory single-state-agency lookup, and local municipal help guidance. The state lookup contains 59 entries: the 50 states, the District of Columbia, and eight U.S. territories. Source: SAMHSA's 2022 National Directory of Drug and Alcohol Abuse Treatment Facilities, section “2022 State Substance Abuse Agencies,” retrieved 2026-12-17.
 
 Local municipal and county contacts vary by jurisdiction. The page uses 211 and FindTreatment.gov ZIP search as the current local lookup paths instead of a static list of every city and town. Verify contact details before relying on them.
+
+## Safety plan
+
+`/safety-plan` lets a user create a private plan with warning signs, coping steps, people/places to reach, reasons to keep going, and emergency steps. The plan is encrypted in the browser with Web Crypto (PBKDF2-SHA-256 + AES-GCM) and stored only in `localStorage` under a passphrase. It is not uploaded to the server. If the passphrase is lost, the saved plan cannot be recovered. The page also includes a delete action and print support.
+
+## Tests
+
+Run `npm test` for emergency-detection regression tests. The tests cover explicit emergency language and ordinary support requests.
 
 ## Local development
 
