@@ -127,6 +127,15 @@ export default function MunicipalPilotPage() {
           Create a safety plan
         </Link>
       </div>
+
+      <p className="text-sm text-gray-600 dark:text-gray-400">
+        <Link
+          href="/resources/municipalities/es"
+          className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+        >
+          Directorio municipal en español (borrador)
+        </Link>
+      </p>
     </main>
   );
 }

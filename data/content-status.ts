@@ -54,6 +54,12 @@ export const contentStatus: ContentStatus[] = [
     note: "State/territory data comes from a published directory. Municipal guidance is general. Contact details and links need periodic verification.",
   },
   {
+    path: "/resources/municipalities/es",
+    title: "Municipal pilot (Spanish)",
+    status: "Pending clinical review",
+    note: "Working Spanish translation of the municipal pilot. Pending clinical, plain-language, and verification review.",
+  },
+  {
     path: "/resources/municipalities",
     title: "Municipal resource pilot",
     status: "Refresh and verify",
