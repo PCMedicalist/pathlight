@@ -13,6 +13,7 @@ A private, local-first web app for coping strategies and de-escalation guidance.
 - Installable PWA basics with an offline fallback and cached static pages.
 - Local support resource page with national crisis lines, a state/territory agency lookup, a ZIP-based FindTreatment.gov lookup, and local municipal help guidance.
 - Municipal resource pilot with official public health agency pages and general contact lines for fourteen selected U.S. cities.
+- Spanish local resources page, clearly marked as a draft pending clinical and plain-language review.
 - Private browser-encrypted safety plan with warning signs, coping steps, contacts, reasons to keep going, and emergency steps.
 - No persistent storage of messages or personal information.
 - Optional Ollama model selection via `OLLAMA_MODEL`.
@@ -56,6 +57,12 @@ Local municipal and county contacts vary by jurisdiction. The page uses 211 and 
 `/offline/es` is a Spanish draft of the offline page. It explains that chat needs connectivity while cached pages and a browser-saved safety plan may still be available, and keeps the 911/988 emergency guidance.
 
 Both pages are linked from the English `/privacy` and `/offline` pages and are included in `/content`.
+
+## Spanish local resources
+
+`/resources/es` is a Spanish draft of the local resources page. It translates the national contact lines, treatment/housing/harm-reduction guidance, how-to-find-local-help steps, and the SAMHSA 2022 data-coverage note. It links to the Spanish safety plan and coping toolkit, and links to the English-only municipal resource pilot with a verification reminder. The page is labeled as pending clinical and plain-language review.
+
+The Spanish privacy and offline pages are linked from the English `/privacy` and `/offline` pages and are included in `/content`. `/resources/es` is linked from `/resources` and is also included in `/content`.
 
 ## Content review status
 

@@ -104,6 +104,14 @@ export default function Resources() {
             Open the coping toolkit →
           </Link>
         </div>
+        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+          <Link
+            href="/resources/es"
+            className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+          >
+            Recursos locales en español (borrador)
+          </Link>
+        </p>
       </header>
 
       <section className="fade-up rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">

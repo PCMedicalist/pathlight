@@ -42,6 +42,12 @@ export const contentStatus: ContentStatus[] = [
     note: "Working Spanish translation of the safety-plan form. Pending clinical and lived-experience review.",
   },
   {
+    path: "/resources/es",
+    title: "Local resources (Spanish)",
+    status: "Pending clinical review",
+    note: "Working Spanish translation of the local resources page. Pending clinical and plain-language review.",
+  },
+  {
     path: "/resources",
     title: "Local resources",
     status: "Refresh and verify",
