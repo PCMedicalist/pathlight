@@ -27,4 +27,12 @@ export const municipalNotesEs: Record<string, string> = {
     "Departamento de salud de la ciudad. Use 311 para servicios de la ciudad. Para ayuda de crisis, use 988 o 911.",
   "Atlanta, Georgia":
     "Departamento estatal de salud pública con dirección en Atlanta. Para ayuda de crisis, use 988 o 911.",
+  "Boston, Massachusetts":
+    "Comisión de Salud Pública de Boston. Línea general de contacto, lunes-viernes 9:00 a.m.-5:00 p.m. Para ayuda de crisis, use 988 o 911.",
+  "San Diego, California":
+    "Servicios de Salud Pública del condado de San Diego. Línea general. Para ayuda de crisis, use 988 o 911.",
+  "Nashville, Tennessee":
+    "Departamento de Salud Pública Metropolitana. Línea general, lunes-viernes 8:00 a.m.-4:30 p.m. Use 311 o 615-862-5000 para servicios de la ciudad. Para ayuda de crisis, use 988 o 911.",
+  "Columbus, Ohio":
+    "Salud Pública de Columbus. Línea general. Para ayuda de crisis, use 988 o 911.",
 };
