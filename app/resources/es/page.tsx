@@ -5,6 +5,13 @@ export const metadata: Metadata = {
   title: "Recursos locales de apoyo | Español",
   description:
     "Líneas de crisis nacionales, tratamiento, vivienda y orientación para encontrar ayuda local, en español.",
+  alternates: {
+    canonical: "/resources/es",
+    languages: {
+      en: "/resources",
+      es: "/resources/es",
+    },
+  },
 };
 
 const nationalContacts = [

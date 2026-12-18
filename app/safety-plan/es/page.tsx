@@ -6,6 +6,13 @@ export const metadata: Metadata = {
   title: "Plan de seguridad | Español",
   description:
     "Plan de seguridad privado para este navegador, con advertencia de borrador y estado de revisión.",
+  alternates: {
+    canonical: "/safety-plan/es",
+    languages: {
+      en: "/safety-plan",
+      es: "/safety-plan/es",
+    },
+  },
 };
 
 export default function SafetyPlanSpanishPage() {

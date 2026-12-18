@@ -51,6 +51,10 @@ Set `PORT` if 3000 is already in use. Keep Ollama running and available to the N
 
 Vercel and similar serverless platforms can host the Next.js UI and API routes, but they cannot reliably reach an Ollama server running on your local machine. For a local-first deployment, self-host on a VM or private host with Ollama, or choose a hosted model provider only after an explicit privacy/data-flow review. If you use a hosted model, document what data is sent and update the privacy page.
 
+## Canonical URL, sitemap, and robots
+
+Set `NEXT_PUBLIC_SITE_URL` to the public HTTPS origin (for example `https://pathlight.example.com`) before building. Next.js emits `/sitemap.xml` and `/robots.txt` from that origin. Without it, production builds fall back to `http://localhost:3000` and log a warning; do not deploy that way. The sitemap includes the fourteen public routes, including the Spanish versions; `/api/` is disallowed in `robots.txt`.
+
 ## Health checks
 
 `GET /api/health` returns `{"status":"ok"}`. Use it for container or load-balancer health checks.

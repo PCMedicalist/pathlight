@@ -6,7 +6,14 @@ import { municipalNotesEs } from "@/data/municipal-directory-es";
 export const metadata: Metadata = {
   title: "Directorio municipal de recursos | Español",
   description:
-    "Un piloto en español con páginas oficiales de agencias de salud pública y líneas generales de contacto para diez ciudades estadounidenses.",
+    "Un piloto en español con páginas oficiales de agencias de salud pública y líneas generales de contacto para dieciocho ciudades y condados estadounidenses.",
+  alternates: {
+    canonical: "/resources/municipalities/es",
+    languages: {
+      en: "/resources/municipalities",
+      es: "/resources/municipalities/es",
+    },
+  },
 };
 
 export default function MunicipalPilotSpanishPage() {

@@ -5,7 +5,14 @@ import { municipalDirectory } from "@/data/municipal-directory";
 export const metadata: Metadata = {
   title: "Municipal Resource Pilot",
   description:
-    "A pilot directory of official public health agency pages and general contact lines for selected U.S. cities.",
+    "A pilot directory of official public health agency pages and general contact lines for selected U.S. cities and counties.",
+  alternates: {
+    canonical: "/resources/municipalities",
+    languages: {
+      en: "/resources/municipalities",
+      es: "/resources/municipalities/es",
+    },
+  },
 };
 
 export default function MunicipalPilotPage() {
@@ -106,7 +113,7 @@ export default function MunicipalPilotPage() {
           Coverage and limits
         </h2>
         <p className="mt-2 text-sm text-gray-700 dark:text-gray-300">
-          This pilot covers {municipalDirectory.length} cities and uses official public health agency
+          This pilot covers {municipalDirectory.length} cities and counties and uses official public health agency
           pages. It does not include every county, neighborhood, or local
           provider, and it is not a substitute for a current local referral.
           The directory will be expanded and verified over time.

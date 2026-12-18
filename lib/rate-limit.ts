@@ -10,6 +10,19 @@ export type RateLimitResult = {
 };
 
 const buckets = new Map<string, Bucket>();
+const MAX_BUCKETS = 10_000;
+
+function pruneBuckets(now: number): void {
+  if (buckets.size < MAX_BUCKETS) return;
+
+  for (const [key, bucket] of buckets) {
+    if (bucket.resetAt <= now) buckets.delete(key);
+    if (buckets.size < MAX_BUCKETS) return;
+  }
+
+  const oldest = buckets.keys().next().value;
+  if (oldest !== undefined) buckets.delete(oldest);
+}
 
 export function rateLimitMemory(
   identifier: string,
@@ -17,6 +30,7 @@ export function rateLimitMemory(
   windowMs: number,
   now = Date.now(),
 ): RateLimitResult {
+  pruneBuckets(now);
   const current = buckets.get(identifier);
 
   if (!current || current.resetAt <= now) {

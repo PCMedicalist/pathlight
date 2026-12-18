@@ -66,6 +66,12 @@ export const contentStatus: ContentStatus[] = [
     note: "Eighteen official public health agency pages and general contact lines. The pilot is not exhaustive and needs periodic verification.",
   },
   {
+    path: "/offline",
+    title: "Offline page",
+    status: "Technical review only",
+    note: "Offline behavior and cached-page guidance were reviewed for technical accuracy. Clinical review is not applicable to this utility page.",
+  },
+  {
     path: "/privacy/es",
     title: "Privacy (Spanish)",
     status: "Pending legal review",

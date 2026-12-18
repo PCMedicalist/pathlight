@@ -6,6 +6,13 @@ export const metadata: Metadata = {
   title: "Kit de afrontamiento | Español",
   description:
     "Ejercicios de afrontamiento para momentos difíciles, con advertencias de emergencia y estado de revisión de contenido.",
+  alternates: {
+    canonical: "/coping/es",
+    languages: {
+      en: "/coping",
+      es: "/coping/es",
+    },
+  },
 };
 
 const exercises = [

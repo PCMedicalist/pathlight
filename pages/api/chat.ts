@@ -23,6 +23,7 @@ const SYSTEM_PROMPT = [
 const sessions = new Map<string, ChatMessage[]>();
 
 const MAX_HISTORY = 20;
+const MAX_SESSIONS = 500;
 const CHAT_RATE_LIMIT = 30;
 const CHAT_RATE_WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUEST_BYTES = 10_000;
@@ -67,6 +68,13 @@ export default async function handler(
     sessionId?: unknown;
   };
 
+  // Content-Length can be absent with chunked requests, so re-check the
+  // actual parsed body size instead of trusting the header alone.
+  const bodyBytes = Buffer.byteLength(JSON.stringify(req.body ?? {}), "utf8");
+  if (bodyBytes > MAX_REQUEST_BYTES) {
+    return res.status(413).json({ error: "Request is too large." });
+  }
+
   if (typeof message !== "string" || !message.trim()) {
     return res.status(400).json({ error: "Message is required" });
   }
@@ -81,6 +89,10 @@ export default async function handler(
 
   const sid =
     typeof sessionId === "string" && sessionId ? sessionId : randomUUID();
+  if (!sessions.has(sid) && sessions.size >= MAX_SESSIONS) {
+    const oldest = sessions.keys().next().value;
+    if (oldest !== undefined) sessions.delete(oldest);
+  }
   const history = sessions.get(sid) ?? [];
 
   const messages: Array<{ role: string; content: string }> = [
@@ -100,6 +112,7 @@ export default async function handler(
         messages,
         stream: false,
       }),
+      signal: AbortSignal.timeout(120_000),
     });
 
     if (!ollamaResponse.ok) {
@@ -128,6 +141,9 @@ export default async function handler(
 
     return res.status(200).json({ reply, sessionId: sid, emergency: false });
   } catch (error) {
+    if (error instanceof Error && error.name === "AbortError") {
+      return res.status(504).json({ error: "The support model timed out." });
+    }
     console.error("Chat API error", error);
     return res.status(500).json({ error: "Internal server error" });
   }

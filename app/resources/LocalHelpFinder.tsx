@@ -23,7 +23,7 @@ export default function LocalHelpFinder() {
       cleanZip,
     )}&sState=${encodeURIComponent(state)}`;
     window.open(url, "_blank", "noopener,noreferrer");
-    setMessage("Opening FindTreatment.gov in a new tab. Pathlight does not see your ZIP code.");
+    setMessage("Opening FindTreatment.gov in a new tab. Pathlight does not send or store your ZIP code.");
   }
 
   return (
@@ -35,8 +35,7 @@ export default function LocalHelpFinder() {
         Search treatment by ZIP code
       </h2>
       <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-        This opens FindTreatment.gov with your ZIP and state. Pathlight does not
-        see or store the ZIP code.
+        This opens FindTreatment.gov with your ZIP and state. Pathlight does not send or store the ZIP code; it is used only to build the link in your browser.
       </p>
 
       <form className="mt-3 grid gap-3 sm:grid-cols-[120px_1fr_auto] sm:items-end" onSubmit={handleSubmit}>

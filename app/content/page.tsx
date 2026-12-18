@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "Content review status",
   description:
     "What Pathlight has reviewed, what is still a draft, and what needs clinical, legal, or verification work.",
+  alternates: {
+    canonical: "/content",
+  },
 };
 
 export default function ContentStatusPage() {
@@ -28,7 +31,7 @@ export default function ContentStatusPage() {
           What has been reviewed, and what has not
         </h1>
         <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-          Last updated: 2026-12-17. This page is a public status view, not a
+          Last updated: 2026-12-18. This page is a public status view, not a
           formal clinical or legal review record.
         </p>
       </header>

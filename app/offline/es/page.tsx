@@ -5,6 +5,13 @@ export const metadata: Metadata = {
   title: "Estás sin conexión | Español",
   description:
     "Pathlight está sin conexión. El chat necesita conexión. Los planes de seguridad guardados y las páginas en caché pueden seguir disponibles.",
+  alternates: {
+    canonical: "/offline/es",
+    languages: {
+      en: "/offline",
+      es: "/offline/es",
+    },
+  },
 };
 
 export default function OfflineSpanishPage() {

@@ -6,6 +6,13 @@ export const metadata: Metadata = {
   title: "Coping Toolkit",
   description:
     "Practical, self-paced coping exercises for hard moments, including grounding, breathing, urge surfing, reaching out, and relapse prevention.",
+  alternates: {
+    canonical: "/coping",
+    languages: {
+      en: "/coping",
+      es: "/coping/es",
+    },
+  },
 };
 
 const exercises = [
@@ -177,7 +184,8 @@ export default function CopingPage() {
       </section>
 
       <p className="text-center text-xs text-gray-500 dark:text-gray-400">
-        Pathlight does not store your messages or personal information.
+        Pathlight does not keep
+        chat messages or personal information after the session ends.
       </p>
     </main>
   );

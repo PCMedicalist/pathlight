@@ -5,6 +5,13 @@ export const metadata: Metadata = {
   title: "You are offline",
   description:
     "Pathlight is offline. Chat needs a connection. Saved safety plans and cached pages may still be available.",
+  alternates: {
+    canonical: "/offline",
+    languages: {
+      en: "/offline",
+      es: "/offline/es",
+    },
+  },
 };
 
 export default function OfflinePage() {

@@ -5,6 +5,13 @@ export const metadata: Metadata = {
   title: "Privacidad | Español",
   description:
     "Cómo Pathlight maneja los mensajes, los planes de seguridad y la información personal.",
+  alternates: {
+    canonical: "/privacy/es",
+    languages: {
+      en: "/privacy",
+      es: "/privacy/es",
+    },
+  },
 };
 
 export default function PrivacySpanishPage() {

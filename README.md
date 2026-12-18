@@ -17,7 +17,7 @@ A private, local-first web app for coping strategies and de-escalation guidance.
 - Spanish local resources page, clearly marked as a draft pending clinical and plain-language review.
 - Spanish municipal resource pilot, clearly marked as a draft pending review.
 - Private browser-encrypted safety plan with warning signs, coping steps, contacts, reasons to keep going, and emergency steps.
-- No persistent storage of messages or personal information.
+- No server-side storage of messages or personal information. The safety plan is encrypted in the browser and stored only in that browser's local storage.
 - Optional Ollama model selection via `OLLAMA_MODEL`.
 
 ## Voice input and spoken responses
@@ -156,6 +156,7 @@ The container listens on port 3000.
 | `OLLAMA_HOST` | `http://localhost:11434` | Ollama server URL. |
 | `OLLAMA_MODEL` | `qwen3.5:9b` | Ollama model used for chat. |
 | `PORT` | `3000` | Port for the Next.js server. |
+| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | Public origin used for canonical URLs, Open Graph URLs, and the sitemap/robots files. Set this to your HTTPS origin in production (for example `https://pathlight.example.com`). |
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for Docker, direct production, Vercel limitations, health checks, and operations notes.
 

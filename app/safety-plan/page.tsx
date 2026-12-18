@@ -6,6 +6,13 @@ export const metadata: Metadata = {
   title: "My Safety Plan",
   description:
     "Create a private, browser-encrypted safety plan with coping steps, contacts, reasons to keep going, and emergency steps.",
+  alternates: {
+    canonical: "/safety-plan",
+    languages: {
+      en: "/safety-plan",
+      es: "/safety-plan/es",
+    },
+  },
 };
 
 export default function SafetyPlanPage() {

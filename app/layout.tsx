@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ServiceWorkerRegister from "./ServiceWorkerRegister";
+import { SITE_URL } from "@/lib/site-url";
+
+const COPYRIGHT_YEAR = 2026;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,6 +24,8 @@ export const metadata: Metadata = {
   description:
     "Private, local-first support for coping strategies and de-escalation, with local resource guidance.",
   applicationName: "Pathlight",
+  authors: [{ name: "PCMedicalist" }],
+  metadataBase: new URL(SITE_URL),
   keywords: [
     "substance use support",
     "coping strategies",
@@ -32,12 +37,22 @@ export const metadata: Metadata = {
     description:
       "Private, local-first support for coping strategies and de-escalation, with local resource guidance.",
     type: "website",
+    url: "/",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Pathlight | Substance Use Support",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Pathlight | Substance Use Support",
     description:
       "Private, local-first support for coping strategies and de-escalation, with local resource guidance.",
+    images: ["/og.png"],
   },
   robots: {
     index: true,
@@ -69,6 +84,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <ServiceWorkerRegister />
         {children}
+        <footer className="mx-auto w-full max-w-3xl px-4 pb-4 text-center text-xs text-gray-500 dark:text-gray-400">
+          <p>
+            © {COPYRIGHT_YEAR} PCMedicalist. All Rights Reserved.
+          </p>
+          <p className="mt-1">
+            Pathlight is not a substitute for professional medical or
+            emergency care.
+          </p>
+        </footer>
       </body>
     </html>
   );

@@ -9,6 +9,13 @@ export const metadata: Metadata = {
   title: "Local Support Resources",
   description:
     "National crisis lines, state and territory agency contacts, and guidance for finding local shelters, detox, and treatment services.",
+  alternates: {
+    canonical: "/resources",
+    languages: {
+      en: "/resources",
+      es: "/resources/es",
+    },
+  },
 };
 
 const resources = [

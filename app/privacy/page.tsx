@@ -5,6 +5,13 @@ export const metadata: Metadata = {
   title: "Privacy",
   description:
     "How Pathlight handles messages, safety plans, and personal information.",
+  alternates: {
+    canonical: "/privacy",
+    languages: {
+      en: "/privacy",
+      es: "/privacy/es",
+    },
+  },
 };
 
 export default function PrivacyPage() {
@@ -75,7 +82,7 @@ export default function PrivacyPage() {
         <p className="mt-2 text-sm text-gray-700 dark:text-gray-300">
           Pathlight does not ask for or store your location. The ZIP-based
           treatment lookup opens FindTreatment.gov in a new tab; Pathlight does
-          not see or store the ZIP code. State agency information is static
+          not send or store the ZIP code. State agency information is static
           reference data from a published directory.
         </p>
       </section>
