@@ -17,7 +17,7 @@ A private, local-first web app for coping strategies and de-escalation guidance.
 - Spanish local resources page, clearly marked as a draft pending clinical and plain-language review.
 - Spanish municipal resource pilot, clearly marked as a draft pending review.
 - Private browser-encrypted safety plan with warning signs, coping steps, contacts, reasons to keep going, and emergency steps.
-- No server-side storage of messages or personal information. The safety plan is encrypted in the browser and stored only in that browser's local storage.
+- No persistent server-side storage of messages or personal information. Chat is held in memory only, and the safety plan is encrypted in the browser and stored only in that browser's local storage.
 - Optional Ollama model selection via `OLLAMA_MODEL`.
 
 ## Voice input and spoken responses
