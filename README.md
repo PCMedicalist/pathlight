@@ -13,7 +13,7 @@ A private, local-first web app for coping strategies and de-escalation guidance.
 - Spanish privacy and offline pages, clearly marked as drafts pending legal and plain-language review.
 - Installable PWA basics with an offline fallback and cached static pages.
 - Local support resource page with national crisis lines, a state/territory agency lookup, a ZIP-based FindTreatment.gov lookup, and local municipal help guidance.
-- Municipal resource pilot with official public health agency pages and general contact lines for eighteen selected U.S. cities.
+- Municipal resource pilot with official public health agency pages and general contact lines for eighteen selected U.S. cities and counties.
 - Spanish local resources page, clearly marked as a draft pending clinical and plain-language review.
 - Spanish municipal resource pilot, clearly marked as a draft pending review.
 - Private browser-encrypted safety plan with warning signs, coping steps, contacts, reasons to keep going, and emergency steps.
@@ -37,6 +37,10 @@ The chat system prompt is composed from:
 The agent protocol prioritizes emergency response, then user autonomy and support. It is designed for supportive engagement, not retention lock-in or guilt-based follow-up.
 
 The chat API also includes a deterministic emergency phrase check that returns emergency guidance before calling the model.
+
+## Emergency handling
+
+The chat includes a deterministic emergency phrase check before calling the model. Detected overdose, self-harm, suicide, threats to others, or severe withdrawal with physical risk returns a fixed reply directing the user to call emergency services now (911 in the U.S.; 988 for U.S. crisis support) and not to stay in the chat instead of calling. Detection is intentionally conservative but not complete; it is not a substitute for emergency services or clinical supervision.
 
 ## Resource data coverage
 
@@ -74,7 +78,7 @@ The Spanish privacy and offline pages are linked from the English `/privacy` and
 
 ## Spanish municipal pilot
 
-`/resources/municipalities/es` is a Spanish draft of the municipal resource pilot. It translates the guidance and notes for all 14 entries while keeping agency names and official pages as published. It links back to the English pilot, `/resources/es`, and the Spanish safety plan. It is labeled as pending review and warns that agency names/official pages may remain in English.
+`/resources/municipalities/es` is a Spanish draft of the municipal resource pilot. It translates the guidance and notes for all 18 entries while keeping agency names and official pages as published. It links back to the English pilot, `/resources/es`, and the Spanish safety plan. It is labeled as pending review and warns that agency names/official pages may remain in English.
 
 ## Content review status
 
@@ -88,9 +92,9 @@ The service worker is registered only in production builds. It is additive: if r
 
 ## Tests and CI
 
-Run `npm test` for emergency-detection and resource-dataset regression tests. Run `npm run lint` and `npm run build` before pushing. GitHub Actions runs lint, tests, and build on pushes and pull requests.
+Run `npm test` for emergency-detection, rate-limit, voice, and resource-dataset regression tests. Run `npm run lint` and `npm run build` before pushing. GitHub Actions runs lint, tests, and build on pushes and pull requests.
 
-The `/api/health` endpoint returns `{"status":"ok"}` for health checks. The app sets basic security headers on responses. `/api/chat` is limited to 30 requests per 10 minutes per IP and rejects requests over 10 KB. By default the limiter is per-instance in memory. Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` to share the limit across instances; the app uses an Upstash Redis pipeline and fails closed if the shared store is unavailable.
+The `/api/health` endpoint returns `{"status":"ok"}` for health checks. The app sets basic security headers on responses. `/api/chat` is limited to 30 requests per 10 minutes per IP and rejects requests over 10 KB. It also caps model time at 120 seconds and caps in-memory chat sessions at 500 per instance. By default the limiter is per-instance in memory. Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` to share the limit across instances; the app uses an Upstash Redis pipeline and fails closed if the shared store is unavailable.
 
 ## Safety plan
 
@@ -163,10 +167,14 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for Docker, direct production, Vercel limitat
 ## Privacy and safety
 
 - Chat history is held in memory and lost when the server restarts.
-- The app does not ask for names, addresses, or other personal information.
+- The chat does not ask for names, addresses, or other personal information. The optional safety plan asks you to fill in your own coping steps and contacts; that plan stays in your browser and is not uploaded.
 - This tool is not a substitute for professional medical or emergency care.
 - If you or someone else is in immediate danger, call 911 or go to the nearest emergency room.
 - For 24/7 crisis support in the U.S., call or text 988.
+
+## Review status
+
+Pathlight is an early-support tool, not a clinically reviewed or legally cleared product. Clinical, lived-experience, and legal review are pending; `/content` lists the public status. Spanish content is draft. This tool is not a substitute for professional care or emergency services.
 
 ## Scope
 
