@@ -5,6 +5,7 @@ A private, local-first web app for coping strategies and de-escalation guidance.
 ## Features
 
 - Chat interface for coping strategies and de-escalation.
+- Voice input with the browser speech recognizer and spoken English responses with the browser speech synthesizer, preferring a female English voice when available.
 - Quick actions for common needs.
 - Coping toolkit with grounding, breathing, urge surfing, reaching out, state change, and relapse-prevention exercises.
 - Spanish coping content, clearly marked as a draft pending clinical and lived-experience review.
@@ -18,6 +19,12 @@ A private, local-first web app for coping strategies and de-escalation guidance.
 - Private browser-encrypted safety plan with warning signs, coping steps, contacts, reasons to keep going, and emergency steps.
 - No persistent storage of messages or personal information.
 - Optional Ollama model selection via `OLLAMA_MODEL`.
+
+## Voice input and spoken responses
+
+The home page includes a **Mic** button for browser speech-to-text and a **Voice responses** toggle. When voice responses are on, assistant replies are spoken through the browser's speech synthesizer using an English female voice when one is available; if not, it uses the first English voice or the system default. The initial welcome message is not spoken automatically, and each assistant message has a **Listen** button for manual playback. **Stop voice** interrupts playback.
+
+Speech recognition and synthesis run entirely in the browser. The app does not upload audio to Pathlight. Microphone access is requested only when you press **Mic**. Support depends on the browser and operating system; if speech input is unavailable, typing still works. Voice selection depends on the voices installed on the device.
 
 ## Companion personality
 

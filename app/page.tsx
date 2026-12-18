@@ -2,6 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import {
+  getEnglishFemaleVoice,
+  getSpeechRecognition,
+  isSpeechRecognitionSupported,
+  isSpeechSynthesisSupported,
+  speakText,
+  stopSpeech,
+} from "@/lib/voice";
 
 type Message = {
   role: "user" | "assistant";
@@ -27,6 +35,50 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [noticeOpen, setNoticeOpen] = useState(true);
   const endRef = useRef<HTMLDivElement | null>(null);
+  const [voiceEnabled, setVoiceEnabled] = useState(true);
+  const [voiceSupport, setVoiceSupport] = useState(false);
+  const [voiceName, setVoiceName] = useState("");
+  const [listening, setListening] = useState(false);
+  const listeningRef = useRef(false);
+  const [voiceStatus, setVoiceStatus] = useState("");
+  const recognitionRef = useRef<ReturnType<typeof getSpeechRecognition>>(null);
+  const recognitionErrorRef = useRef("");
+  const spokenCountRef = useRef(1);
+
+  useEffect(() => {
+    // Synchronize with the browser speech API after mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setVoiceSupport(isSpeechSynthesisSupported());
+    if (!isSpeechSynthesisSupported()) return;
+
+    const refreshVoice = () => {
+      setVoiceName(getEnglishFemaleVoice()?.name ?? "");
+    };
+    refreshVoice();
+    window.speechSynthesis.addEventListener("voiceschanged", refreshVoice);
+    return () => {
+      window.speechSynthesis.removeEventListener("voiceschanged", refreshVoice);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (messages.length <= spokenCountRef.current) return;
+    if (voiceEnabled) {
+      const last = messages[messages.length - 1];
+      if (last?.role === "assistant") {
+        speakText(last.content);
+      }
+    }
+    spokenCountRef.current = messages.length;
+  }, [messages, voiceEnabled]);
+
+  useEffect(
+    () => () => {
+      recognitionRef.current?.abort();
+      stopSpeech();
+    },
+    [],
+  );
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -70,6 +122,95 @@ export default function Home() {
       ]);
     } finally {
       setLoading(false);
+    }
+  }
+
+  function toggleVoice() {
+    const next = !voiceEnabled;
+    setVoiceEnabled(next);
+    if (!next) {
+      stopSpeech();
+      setVoiceStatus("Voice responses off.");
+    } else {
+      setVoiceStatus(
+        "Voice responses on. A female English voice will be used when available.",
+      );
+    }
+  }
+
+  function toggleListening() {
+    if (listening) {
+      recognitionRef.current?.stop();
+      return;
+    }
+
+    if (!isSpeechRecognitionSupported()) {
+      setVoiceStatus(
+        "Voice input is not supported in this browser. You can still type.",
+      );
+      return;
+    }
+
+    const recognition = getSpeechRecognition();
+    if (!recognition) {
+      setVoiceStatus(
+        "Voice input is not supported in this browser. You can still type.",
+      );
+      return;
+    }
+
+    recognition.lang = "en-US";
+    recognition.interimResults = true;
+    recognition.continuous = false;
+    recognitionErrorRef.current = "";
+
+    recognition.onstart = () => {
+      listeningRef.current = true;
+      setListening(true);
+      setVoiceStatus("Listening… speak clearly.");
+    };
+
+    recognition.onresult = (event) => {
+      let transcript = "";
+      for (let index = event.resultIndex; index < event.results.length; index += 1) {
+        transcript += event.results[index][0]?.transcript ?? "";
+      }
+      if (transcript.trim()) {
+        setInput((current) => `${current} ${transcript}`.trim());
+      }
+    };
+
+    recognition.onerror = (event) => {
+      recognitionErrorRef.current = event.error;
+      listeningRef.current = false;
+      setListening(false);
+      if (event.error === "not-allowed") {
+        setVoiceStatus(
+          "Microphone access was denied. You can still type.",
+        );
+      } else if (event.error === "no-speech") {
+        setVoiceStatus("Didn't catch that. Please try again or type.");
+      } else {
+        setVoiceStatus("Voice input stopped. You can still type.");
+      }
+    };
+
+    recognition.onend = () => {
+      listeningRef.current = false;
+      setListening(false);
+      if (!recognitionErrorRef.current) {
+        setVoiceStatus("Voice input ready.");
+      }
+      recognitionErrorRef.current = "";
+    };
+
+    recognitionRef.current = recognition;
+    try {
+      recognition.start();
+    } catch {
+      listeningRef.current = false;
+      setListening(false);
+      setVoiceStatus("Could not start voice input. You can still type.");
     }
   }
 
@@ -159,6 +300,45 @@ export default function Home() {
         </div>
       </header>
 
+      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-gray-200 bg-white p-3 text-sm shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <button
+          type="button"
+          onClick={toggleVoice}
+          aria-pressed={voiceEnabled}
+          className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+            voiceEnabled
+              ? "bg-blue-600 text-white hover:bg-blue-700"
+              : "border border-gray-300 text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+          }`}
+        >
+          {voiceEnabled ? "Voice responses: on" : "Voice responses: off"}
+        </button>
+        <span className="text-xs text-gray-600 dark:text-gray-400">
+          {voiceSupport
+            ? `Female English voice: ${voiceName || "system default"}`
+            : "Voice output is not supported in this browser."}
+        </span>
+        {voiceEnabled && voiceSupport && (
+          <button
+            type="button"
+            onClick={stopSpeech}
+            className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+          >
+            Stop voice
+          </button>
+        )}
+      </div>
+
+      {voiceStatus && (
+        <p
+          role="status"
+          aria-live="polite"
+          className="text-sm text-gray-700 dark:text-gray-300"
+        >
+          {voiceStatus}
+        </p>
+      )}
+
       <section
         aria-label="Chat messages"
         className="flex-1 overflow-y-auto rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900"
@@ -174,6 +354,22 @@ export default function Home() {
               }`}
             >
               {message.content}
+              {message.role === "assistant" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!speakText(message.content)) {
+                      setVoiceStatus(
+                        "Voice output is not supported in this browser.",
+                      );
+                    }
+                  }}
+                  className="mt-2 inline-block text-xs font-medium text-blue-700 hover:underline dark:text-blue-300"
+                  aria-label="Read this response aloud"
+                >
+                  Listen
+                </button>
+              )}
             </div>
           ))}
           {loading && (
@@ -215,6 +411,15 @@ export default function Home() {
           void sendMessage(input);
         }}
       >
+        <button
+          type="button"
+          onClick={toggleListening}
+          disabled={loading}
+          aria-label={listening ? "Stop listening" : "Talk to Pathlight"}
+          className="rounded-lg border border-gray-300 px-3 py-3 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:opacity-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+        >
+          {listening ? "Stop" : "Mic"}
+        </button>
         <input
           value={input}
           onChange={(event) => setInput(event.target.value)}
