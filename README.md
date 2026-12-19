@@ -100,6 +100,19 @@ The service worker is registered only in production builds. It is additive: if r
 
 Pathlight uses short, purposeful motion to show state changes and next steps. A Calm motion toggle in the footer and mobile menu reduces animation, transitions, and hover lifts. The setting is persisted in the browser; OS-level reduced motion always wins. Motion is never the only carrier of essential information, and emergency guidance stays static.
 
+## Brand assets
+
+The abstract hero artwork was generated locally with the installed FLUX.2 Klein 4B / ComfyUI stack, then composited with Pillow and Lato. The AI source files contain no text or people; all lettering is rendered so copy stays crisp and reviewable.
+
+- Source artwork: `assets/brand/generated/` — landscape, square, and portrait masters.
+- Exports: `assets/brand/exports/` — OG variants, social square/portrait cards, logo lockups, icon sizes, and Android adaptive icons.
+- Web copies: `public/og.png`, `public/icon-192.png`, `public/icon-512.png`, `public/icon-maskable-512.png`, `app/apple-icon.png`, `app/favicon.ico`, and `public/brand/`.
+- Generator: `scripts/generate-brand-assets.py`. It requires Pillow and the source artwork in `assets/brand/generated/`.
+- Preview: `assets/brand/previews/contact-sheet.png`.
+- Manifest: `assets/brand/MANIFEST.md` records the model, dimensions, prompts, and export list.
+
+The icon set and logos are vector-like Pillow assets, not AI generations; they are sized for favicons, app icons, and maskable/PWA use. The AI artwork is abstract and hopeful, with no people or clinical claims. Review it before public use. The app currently uses the default OG image, icon set, and manifest icons; the social cards and logo exports are staged for the next visual/social pass.
+
 ## Tests and CI
 
 Run `npm test` for emergency-detection, rate-limit, voice, and resource-dataset regression tests. Run `npm run lint` and `npm run build` before pushing. GitHub Actions runs lint, tests, and build on pushes and pull requests.
