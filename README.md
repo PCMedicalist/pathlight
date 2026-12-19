@@ -13,6 +13,7 @@ A private, local-first web app for coping strategies and de-escalation guidance.
 - Spanish privacy and offline pages, clearly marked as drafts pending legal and plain-language review.
 - Installable PWA basics with an offline fallback and cached static pages.
 - Local support resource page with national crisis lines, a state/territory agency lookup, a ZIP-based FindTreatment.gov lookup, and local municipal help guidance.
+- Persistent navigation with a crisis-help bar, responsive mobile menu, and current-page highlighting.
 - Municipal resource pilot with official public health agency pages and general contact lines for eighteen selected U.S. cities and counties.
 - Spanish local resources page, clearly marked as a draft pending clinical and plain-language review.
 - Spanish municipal resource pilot, clearly marked as a draft pending review.
@@ -41,6 +42,10 @@ The chat API also includes a deterministic emergency phrase check that returns e
 ## Emergency handling
 
 The chat includes a deterministic emergency phrase check before calling the model. Detected overdose, self-harm, suicide, threats to others, or severe withdrawal with physical risk returns a fixed reply directing the user to call emergency services now (911 in the U.S.; 988 for U.S. crisis support) and not to stay in the chat instead of calling. Detection is intentionally conservative but not complete; it is not a substitute for emergency services or clinical supervision.
+
+## Navigation
+
+A persistent header links to Chat, Coping, Resources, Safety Plan, Content status, and Privacy, with current-page highlighting. On small screens it collapses into a Menu/Close panel that also includes Offline and a Spanish draft link. A blue crisis bar above the header points to emergency and 988 help and links to `/resources`.
 
 ## Resource data coverage
 

@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ServiceWorkerRegister from "./ServiceWorkerRegister";
+import SiteNav from "./components/SiteNav";
 import { SITE_URL } from "@/lib/site-url";
 
 const COPYRIGHT_YEAR = 2026;
@@ -83,6 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <ServiceWorkerRegister />
+        <SiteNav />
         {children}
         <footer className="mx-auto w-full max-w-3xl px-4 pb-4 text-center text-xs text-gray-500 dark:text-gray-400">
           <p>
@@ -92,6 +95,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Pathlight is not a substitute for professional medical or
             emergency care.
           </p>
+          <nav
+            aria-label="Footer"
+            className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1"
+          >
+            <Link href="/offline" className="underline">
+              Offline
+            </Link>
+            <Link href="/coping/es" className="underline">
+              Español (draft)
+            </Link>
+          </nav>
         </footer>
       </body>
     </html>
