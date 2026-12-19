@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   description:
     "Private, local-first support for coping strategies and de-escalation, with local resource guidance.",
   applicationName: "Pathlight",
-  authors: [{ name: "Patthlight" }],
+  authors: [{ name: "Pathlight by PCMedicalist" }],
   metadataBase: new URL(SITE_URL),
   keywords: [
     "substance use support",
