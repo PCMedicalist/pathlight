@@ -96,7 +96,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <footer className="mx-auto w-full max-w-3xl px-4 pb-4 text-center text-xs text-gray-500 dark:text-gray-400">
           <p>
-            © {COPYRIGHT_YEAR} PCMedicalist. All Rights Reserved.
+            © {COPYRIGHT_YEAR} Pathlight. All Rights Reserved.
           </p>
           <p className="mt-1">
             Pathlight is not a substitute for professional medical or
