@@ -93,7 +93,7 @@ The Spanish privacy and offline pages are linked from the English `/privacy` and
 
 Pathlight includes a web app manifest and a service worker. In production, the service worker caches the app shell and key pages (`/`, `/coping`, `/privacy`, `/resources`, `/safety-plan`, `/offline`) so they can open from cache when the network is unavailable. Chat is not cached: `/api/chat` is a POST and requires connectivity. The `/offline` page explains what may still work and directs users to emergency services when needed.
 
-The service worker is registered only in production builds. It is additive: if registration or caching fails, the app still works online.
+The service worker is registered only in production builds. It is additive: if registration or caching fails, the app still works online. The app includes a 180x180 apple-touch-icon and safe-area-aware top/bottom padding so a standalone home-screen experience can account for notches and home indicators.
 
 ## Tests and CI
 
