@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ServiceWorkerRegister from "./ServiceWorkerRegister";
+import MotionToggle from "./components/MotionToggle";
 import SiteNav from "./components/SiteNav";
 import { SITE_URL } from "@/lib/site-url";
 
@@ -112,6 +113,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Español (draft)
             </Link>
           </nav>
+          <div className="mt-2">
+            <MotionToggle />
+          </div>
         </footer>
       </body>
     </html>

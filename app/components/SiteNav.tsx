@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import MotionToggle from "./MotionToggle";
 import { useEffect, useState } from "react";
 
 const PRIMARY_LINKS = [
@@ -131,6 +132,7 @@ export default function SiteNav() {
             >
               Español (draft)
             </Link>
+            <MotionToggle className="mt-2 w-full text-left" />
             <p className="px-3 pt-2 text-xs text-gray-500 dark:text-gray-400">
               Spanish pages are drafts pending review.
             </p>

@@ -3,6 +3,11 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --motion-slow: 240ms;
+  --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --motion-enter-y: 4px;
 }
 
 @theme inline {
@@ -39,7 +44,7 @@ body {
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(var(--motion-enter-y));
   }
   to {
     opacity: 1;
@@ -70,15 +75,15 @@ body {
 }
 
 .notice-enter {
-  animation: notice-in 0.35s ease-out both;
+  animation: notice-in var(--motion-base) var(--motion-ease) both;
 }
 
 .fade-up {
-  animation: fade-up 0.4s ease-out both;
+  animation: fade-up var(--motion-base) var(--motion-ease) both;
 }
 
 .message-enter {
-  animation: message-in 0.25s ease-out both;
+  animation: message-in 160ms var(--motion-ease) both;
 }
 
 .dots {
@@ -110,6 +115,10 @@ body {
   .dots i {
     animation: none;
   }
+
+  [class*="hover:-translate"] {
+    transform: none;
+  }
 }
 
 :focus-visible {
@@ -126,6 +135,18 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+html.calm-mode *,
+html.calm-mode *::before,
+html.calm-mode *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+html.calm-mode [class*="hover:-translate"] {
+  transform: none !important;
 }
 
 a {

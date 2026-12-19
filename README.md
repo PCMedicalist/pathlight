@@ -12,6 +12,7 @@ A private, local-first web app for coping strategies and de-escalation guidance.
 - Spanish safety-plan draft, clearly marked as pending clinical and lived-experience review.
 - Spanish privacy and offline pages, clearly marked as drafts pending legal and plain-language review.
 - Installable PWA basics with an offline fallback and cached static pages.
+- Calm motion mode with reduced-motion-aware transitions and an in-app calm toggle.
 - Local support resource page with national crisis lines, a state/territory agency lookup, a ZIP-based FindTreatment.gov lookup, and local municipal help guidance.
 - Persistent navigation with a crisis-help bar, responsive mobile menu, and current-page highlighting.
 - Municipal resource pilot with official public health agency pages and general contact lines for eighteen selected U.S. cities and counties.
@@ -94,6 +95,10 @@ The Spanish privacy and offline pages are linked from the English `/privacy` and
 Pathlight includes a web app manifest and a service worker. In production, the service worker caches the app shell and key pages (`/`, `/coping`, `/privacy`, `/resources`, `/safety-plan`, `/offline`) so they can open from cache when the network is unavailable. Chat is not cached: `/api/chat` is a POST and requires connectivity. The `/offline` page explains what may still work and directs users to emergency services when needed.
 
 The service worker is registered only in production builds. It is additive: if registration or caching fails, the app still works online. The app includes a 180x180 apple-touch-icon and safe-area-aware top/bottom padding so a standalone home-screen experience can account for notches and home indicators.
+
+## Motion and calm mode
+
+Pathlight uses short, purposeful motion to show state changes and next steps. A Calm motion toggle in the footer and mobile menu reduces animation, transitions, and hover lifts. The setting is persisted in the browser; OS-level reduced motion always wins. Motion is never the only carrier of essential information, and emergency guidance stays static.
 
 ## Tests and CI
 
